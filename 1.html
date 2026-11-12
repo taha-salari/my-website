@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ورود به حساب | login</title>
+
     <style>
         * {
             margin: 0;
@@ -19,7 +21,6 @@
             align-items: center;
             flex-direction: column;
             gap: 20px;
-
         }
 
         body {
@@ -27,15 +28,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-
             background:
                 radial-gradient(circle at top left, #6c63ff55, transparent 35%),
                 radial-gradient(circle at bottom right, #00d4ff44, transparent 35%),
                 #0b1020;
             color: white;
-
         }
-
 
         .login_card {
             position: relative;
@@ -51,7 +49,6 @@
             gap: 20px;
         }
 
-
         .circ {
             position: relative;
             height: 7vh;
@@ -65,12 +62,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-
         }
 
         .fg {
             position: absolute;
-            right: 5;
+            right: 5px;
         }
 
         .inp {
@@ -81,9 +77,13 @@
             border: 2px solid rgba(255, 255, 255, 0.15);
             outline: none;
             color: white;
-
         }
 
+        .error {
+            color: red;
+            font-size: small;
+            margin-top: 5px;
+        }
 
         .b {
             width: 15.625vw;
@@ -92,70 +92,114 @@
             border-radius: 15px;
             border: 2px solid;
             transition: 1s;
-
+            cursor: pointer;
         }
-
-        .a:hover {
-            background-color: white;
-        }
-
         .b:hover {
-
             box-shadow: 0 10px 30px #6c63ff55;
             transform: scale(1.03);
         }
-        @media (max-width:1221px){
-            .login_card{
-                width: 65vw;
-                height: 70vh;
-            
+        @media (max-width:1492px) {
+            .login_card {
+                width: 70vw;
+                height: 56vh;
             }
-            .circ{
-                height: 8vh;
-                width: 4.5vw;
-
+            .circ {
+                height: 5vh;
+                width: 13vw;
+                border-radius: 19px;
             }
-            .inp{
-
-                width: 30vw;
-                height: 5.5vh;
-            }
-            .b{
-                
+            .inp {
                 width: 40vw;
                 height: 5.5vh;
             }
 
+            .b {
+                width: 40vw;
+                height: 5.5vh;
             }
-            @media (max-height:700px){
+        }
 
-            }
     </style>
 </head>
 
 <body dir="rtl">
+
     <div class="container">
+
         <div class="login_card">
+
             <div class="circ">A</div>
-            <h1> خوش آمدید 👋</h1>
+
+            <h1>خوش آمدید 👋</h1>
+
             <p>برای ورود اطلاعات خود را وارد کنید</p>
 
-            <form action="./2.html">
+            <form action="2.html" id="form">
+
                 <div class="fg">
-                    <label>نام کاربری </label>
-                </div><br><br>
-                <input type="text" placeholder="نام خود را وارد کنید" class="inp" required>
-                <div class="fg"><br>
-                    <label>رمز حساب</label>
-                </div> <br><br><br><br>
-                <input type="password" placeholder="رمز خود را وارد کنید " class="inp" required><br>
-                <a href="">رمز را فراموش کرده‌اید؟</a><br><br><br>
-                <button class="b">login</button>
+                    <label style="padding-right: 80px;">ایمیل</label>
+                </div>
+
+                <br>
+
+                <input type="email"
+                    placeholder="ایمیل خود را وارد کنید"
+                    class="inp"
+                    id="email">
+
+                <p id="emailError" class="error"></p>
+
+                <div class="fg">
+                    <br>
+                    <label style="padding-right: 80px;">رمز حساب</label>
+                </div>
+
+                <br><br>
+
+                <input type="password"
+                    placeholder="رمز خود را وارد کنید"
+                    class="inp"
+                    id="password">
+
+                <p id="passError" class="error"></p>
+
+                <a href="">رمز را فراموش کرده‌اید؟</a>
+
+                <br><br><br>
+
+                <button type="submit" class="b">login</button>
 
             </form>
+
         </div>
+
     </div>
+    <script>
+        let email = document.getElementById('email')
+        let pEmail = document.getElementById('emailError')
+        let password = document.getElementById('password')
+        let pPassword = document.getElementById('passError')
+        let Form = document.getElementById('form')
+        Form.onsubmit = function (event){
+                event.preventDefault()    
+            if (email.value.trim() === ''){
+                pEmail.innerHTML = 'شما نمیتوانید کادر ایمیل را خالی بگذارید'
+            }else if (!email.value.includes('.')){
+                pEmail.innerHTML = 'باید نقطه هم وارد کنید !'
+            }else if (password.value.trim() === ''){
+                pEmail.innerHTML = ''
+                pPassword.innerHTML = 'شما نمیتوانید کادر رمز را خالی بگذارید'
+            }else if (password.value.length <= 4){
+                pPassword.innerHTML = 'تو باید بیشتر از 4 کاراکتر وارد کنی !'
+            }
+
+            else {
+                pPassword.innerHTML = ''
+                pEmail.innerHTML = ''
+                location.href = '2.html'
+            }
+        }   
+    </script>
 
 </body>
-
 </html>
